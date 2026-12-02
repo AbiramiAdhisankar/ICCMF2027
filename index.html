@@ -2069,6 +2069,13 @@
             openModal('registerModal');
         }
 
+        // Auto-open registration modal if URL ends with #register
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#register') {
+                openModal('registerModal');
+            }
+        });
+
         window.addEventListener('click', (e) => {
             if (e.target.id === 'registerModal') closeModal('registerModal');
             if (e.target.id === 'paperModal') closeModal('paperModal');
